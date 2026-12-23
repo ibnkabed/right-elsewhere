@@ -6,6 +6,8 @@
 
 Free, no account, works on a phone. Your answers never leave the page.
 
+[Watch the video](https://youtu.be/jINrzB9gUqs) (90 seconds, computer-generated voice).
+
 ![Someone answers $100 to "A $100 price goes up 20%, then down 20%". The page shows that $100 is right when the price goes up $20, then down $20.](docs/two-questions.png)
 
 ## The problem
@@ -84,4 +86,5 @@ Built for [ConstructEd 2026](https://constructed-2026.devpost.com/) with Claude 
 
 - Published mistakes: [MaE dataset](https://github.com/nancyotero-projects/math-misconceptions) by Nancy Otero, Stefania Druga and Andrew Lan, MIT ([licence](experiment/mae40-LICENSE.txt)).
 - Font: [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) by the Braille Institute, SIL Open Font License ([licence](site/fonts/OFL.txt)). The copies here are changed: the zero has no slash.
+- Icon: drawn in PhotoCraft. The full-size originals are in [`design/`](design).
 - Everything else: [MIT](LICENSE).

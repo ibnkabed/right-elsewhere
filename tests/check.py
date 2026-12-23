@@ -80,6 +80,8 @@ def main():
                 faults.append(f'{p["id"]} {m["a"]}: the difference is not marked')
         if re.search(rf'(?<![\d./]){re.escape(p["correct"].split()[0])}(?![\d./])', p["hint"]):
             faults.append(f'{p["id"]}: the hint gives the answer away')
+        if not n.get("slip") or n["slip"] == p["difference"]:
+            faults.append(f'{p["id"]}: the follow-up slip has no explanation of its own')
         for name in ("q", "elsewhere"):
             if not re.search(r"\[[^\]]+\]", p[name]):
                 faults.append(f'{p["id"]} {name}: nothing marked as different')

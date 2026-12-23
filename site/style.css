@@ -1,5 +1,5 @@
 :root {
-  --paper: #f7f4ee; --card: #fffdf9; --ink: #1f2328; --soft: #5b5f66; --line: #d9d2c5;
+  --paper: #f7f4ee; --card: #fffdf9; --ink: #1f2328; --soft: #5b5f66; --line: #d9d2c5; --edge: #8a8274;
   --clay: #a9501f; --clay-wash: #f6e3d6;
 }
 * { box-sizing: border-box; }
@@ -21,6 +21,7 @@ h2 { font-size: clamp(1.4rem, 3.6vw, 1.9rem); line-height: 1.25; margin: 8px 0 2
 h3 { font-size: 1rem; margin: 0 0 8px; }
 p { margin: 0 0 16px; max-width: 62ch; }
 .soft { color: var(--soft); }
+.small { font-size: 1rem; margin: 0 0 8px; }
 
 .primary, .secondary { border-radius: 10px; padding: 13px 22px; font-weight: 700; border: 2px solid var(--ink); min-height: 50px; }
 .primary { background: var(--ink); color: var(--card); }
@@ -32,9 +33,9 @@ p { margin: 0 0 16px; max-width: 62ch; }
 
 /* one question */
 .ask { max-width: 640px; }
-.question { font-size: clamp(1.35rem, 3.6vw, 1.75rem); line-height: 1.35; margin: 12px 0 28px; }
+.question { font-size: clamp(1.35rem, 3.6vw, 1.75rem); line-height: 1.35; font-weight: 400; margin: 12px 0 28px; text-wrap: wrap; }
 .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.option { background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 14px 18px; min-height: 64px; font-size: 1.2rem; text-align: left; }
+.option { background: var(--card); border: 2px solid var(--edge); border-radius: 12px; padding: 14px 18px; min-height: 64px; font-size: 1.2rem; text-align: left; }
 .option:hover { border-color: var(--ink); }
 .option[aria-pressed="true"] { border-color: var(--clay); background: var(--clay-wash); }
 .sure { margin-top: 28px; }

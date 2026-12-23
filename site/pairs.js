@@ -21,7 +21,8 @@ window.PAIRS = [
     "$100",
     "$250"
    ],
-   "work": "$200 plus 50% is $300. Half of $300 is $150."
+   "work": "$200 plus 50% is $300. Half of $300 is $150.",
+   "slip": "The second 50% is half of $300, not half of $200, so it takes more away."
   },
   "hint": "Do it in two steps. Find the price after it goes up, then take 20% off that new price.",
   "more": [
@@ -60,7 +61,8 @@ window.PAIRS = [
     "$100",
     "$120"
    ],
-   "work": "Half of $200 is $100. 20% of $100 is $20, which leaves $80."
+   "work": "Half of $200 is $100. 20% of $100 is $20, which leaves $80.",
+   "slip": "$60 takes the 20% from the first price, $200. It should come off the sale price, $100."
   },
   "hint": "Do it in two steps. Find the sale price, then take 10% off that.",
   "more": [
@@ -99,7 +101,8 @@ window.PAIRS = [
     "$15",
     "$80"
    ],
-   "work": "$30 is half of the old price, so the old price was $60."
+   "work": "$30 is half of the old price, so the old price was $60.",
+   "slip": "$45 adds half of $30. The discount was half of the old price, which was bigger."
   },
   "hint": "You know the price at the end. The question asks for the price at the start.",
   "more": [
@@ -138,7 +141,8 @@ window.PAIRS = [
     "10%",
     "200%"
    ],
-   "work": "The change is 10 members, and 10 is 100% of the starting 10."
+   "work": "The change is 10 members, and 10 is 100% of the starting 10.",
+   "slip": "50% compares the 10 new members with 20, where the club ended. Compare them with 10, where it started."
   },
   "hint": "Find how many dollars the price changed. Then ask what part of the old price that is.",
   "more": [
@@ -177,7 +181,8 @@ window.PAIRS = [
     "20%",
     "90%"
    ],
-   "work": "It grew by 10 points, and 10 is 25% of the starting 40."
+   "work": "It grew by 10 points, and 10 is 25% of the starting 40.",
+   "slip": "10 is the gap in points. Percent compares that gap with the starting 40."
   },
   "hint": "The rate went up by a few points. Compare those points with the 25 it started from.",
   "more": [
@@ -216,7 +221,8 @@ window.PAIRS = [
     "20",
     "0.2"
    ],
-   "work": "1% of 1000 is 10, and two tenths of that is 2."
+   "work": "1% of 1000 is 10, and two tenths of that is 2.",
+   "slip": "200 is 0.2 of 1000. 0.2% is a hundred times smaller."
   },
   "hint": "Find one percent of 200 first. Then think what half of that would be.",
   "more": [
@@ -255,7 +261,8 @@ window.PAIRS = [
     "1/8",
     "1/6"
    ],
-   "work": "Cut both into quarters: 1/4 + 2/4 = 3/4."
+   "work": "Cut both into quarters: 1/4 + 2/4 = 3/4.",
+   "slip": "2/6 adds the tops and the bottoms, as if these were games won. They are parts of the same one thing."
   },
   "hint": "Think of one cake. You take half of it, then a third of the same whole cake.",
   "more": [
@@ -293,7 +300,8 @@ window.PAIRS = [
    "others": [
     "They are equal"
    ],
-   "work": "Sharing among 5 leaves bigger parts than sharing among 8."
+   "work": "Sharing among 5 leaves bigger parts than sharing among 8.",
+   "slip": "8 is the bigger number, but sharing among more makes each part smaller."
   },
   "hint": "Think of two cakes of the same size. One is cut into 6 equal pieces, the other into 4.",
   "more": [
@@ -325,7 +333,8 @@ window.PAIRS = [
     "10",
     "1/20"
    ],
-   "work": "Two halves fit in each 1, so 10 holds 20 halves."
+   "work": "Two halves fit in each 1, so 10 holds 20 halves.",
+   "slip": "5 is half of 10. Dividing by 1/2 asks how many halves fit inside 10."
   },
   "hint": "You have 6 cakes. How many half cakes can you cut from them?",
   "more": [
@@ -364,7 +373,8 @@ window.PAIRS = [
     "2/36",
     "6/13"
    ],
-   "work": "Four lots of 2 ninths are 8 ninths."
+   "work": "Four lots of 2 ninths are 8 ninths.",
+   "slip": "8/36 is 2/9 with a new name. It is still the same amount, not four of it."
   },
   "hint": "Take 2/5 of a cake, and do that three times.",
   "more": [
@@ -403,7 +413,8 @@ window.PAIRS = [
     "0.6",
     "8"
    ],
-   "work": "4 tenths times 2 tenths is 8 hundredths."
+   "work": "4 tenths times 2 tenths is 8 hundredths.",
+   "slip": "0.8 is two of 0.4. Two tenths of 0.4 is only a small part of it."
   },
   "hint": "0.2 is two tenths. You want two tenths of 0.3, so expect less than 0.3.",
   "more": [
@@ -442,7 +453,8 @@ window.PAIRS = [
     "6/10",
     "3/10"
    ],
-   "work": "1/5 is 2/10, and 7/10 - 2/10 = 5/10, which is 1/2."
+   "work": "1/5 is 2/10, and 7/10 - 2/10 = 5/10, which is 1/2.",
+   "slip": "6/5 takes the top from the top and the bottom from the bottom, as if these were games. They are sizes of pieces."
   },
   "hint": "Think of one cake. Take a quarter of it away from five eighths. Use pieces of one size first.",
   "more": [
@@ -481,7 +493,8 @@ window.PAIRS = [
     "10",
     "12"
    ],
-   "work": "6 cups of rice is 3 times as much, so water is 3 times 5, which is 15 cups."
+   "work": "6 cups of rice is 3 times as much, so water is 3 times 5, which is 15 cups.",
+   "slip": "9 keeps the gap of 3 cups. A recipe keeps the same ratio."
   },
   "hint": "How many times bigger is 6 cups than 2 cups? The white grows the same number of times.",
   "more": [
@@ -520,7 +533,8 @@ window.PAIRS = [
     "4/7",
     "1/3"
    ],
-   "work": "3 parts cats and 4 parts dogs make 7 parts, so cats are 3/7."
+   "work": "3 parts cats and 4 parts dogs make 7 parts, so cats are 3/7.",
+   "slip": "3/4 compares the cats with the dogs. The question compares them with all the animals."
   },
   "hint": "Count the parts in the whole class, the boys and the girls together.",
   "more": [
@@ -559,7 +573,8 @@ window.PAIRS = [
     "10 mph",
     "50 mph"
    ],
-   "work": "Say the farm is 60 miles away: 2 hours there, 3 hours back. That is 120 miles in 5 hours, 24 mph."
+   "work": "Say the farm is 60 miles away: 2 hours there, 3 hours back. That is 120 miles in 5 hours, 24 mph.",
+   "slip": "25 mph counts both speeds the same. You spend longer going slowly, so the slow speed counts more."
   },
   "hint": "Average speed is all the miles divided by all the hours. Pick a distance, like 120 miles, and find the hours each way.",
   "more": [
@@ -623,14 +638,15 @@ window.PAIRS = [
   "elsewhereWork": "Twice the workers paint twice the rooms, which is 12.",
   "difference": "More workers get more done, but they need less time for the same job.",
   "next": {
-   "q": "4 pumps empty a pool in 10 hours. How many hours do 8 pumps take?",
+   "q": "4 pumps empty a pool in 10 hours. How many hours do 8 pumps take at the same rate?",
    "correct": "5",
    "trap": "20",
    "others": [
     "10",
     "14"
    ],
-   "work": "Twice the pumps need half the time, which is 5 hours."
+   "work": "Twice the pumps need half the time, which is 5 hours.",
+   "slip": "20 is twice the time. More pumps need less time, not more."
   },
   "hint": "It is the same job, but twice as many people share it.",
   "more": [
@@ -669,7 +685,8 @@ window.PAIRS = [
     "8",
     "12"
    ],
-   "work": "Tripling the length makes 6. Tripling the width as well makes 18."
+   "work": "Tripling the length makes 6. Tripling the width as well makes 18.",
+   "slip": "6 triples only the length. The width grows too, so the area triples again."
   },
   "hint": "Draw a rectangle. Then draw it again, twice as long and twice as wide, and see how many of the first fit inside.",
   "more": [
@@ -708,7 +725,8 @@ window.PAIRS = [
     "70",
     "85"
    ],
-   "work": "5 x 90 + 15 x 70 = 1500 points, shared by 20 players, is 75."
+   "work": "5 x 90 + 15 x 70 = 1500 points, shared by 20 players, is 75.",
+   "slip": "80 is right for equal groups. A group of 15 pulls three times as hard as a group of 5."
   },
   "hint": "The average of everyone is all the points divided by all the students.",
   "more": [

@@ -21,7 +21,10 @@
           if (turn === second) press("#hint", at);
           pick(a, at); press(`[data-sure="${turn % 3}"]`, at); paths++;
           if (a === p.correct) { if (second % 2) { press("#trap", at); press("#step", at); press("#step", at); } else press("#go", at); }
-          else { press("#step", at); if (q("#told").hidden) faults.push(at + ": no explanation"); press("#step", at); pick(nexts[second % nexts.length], at); press("#go", at); }
+          else { press("#step", at); if (q("#told").hidden) faults.push(at + ": no explanation"); press("#step", at); pick(nexts[second % nexts.length], at);
+            if (a !== p.trap && /same slip as before/.test(q("main").innerText)) faults.push(at + ": calls a different slip the same one");
+            if (nexts[second % nexts.length] === p.next.trap && a === p.trap && !/same slip as before/.test(q("main").innerText)) faults.push(at + ": does not name the repeated slip");
+            press("#go", at); }
         }
         if (all(".results li").length !== list.length) faults.push(topic + ": summary is incomplete");
       } catch (e) { if (e) faults.push(String(e)); }

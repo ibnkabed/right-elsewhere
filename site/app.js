@@ -30,7 +30,8 @@
     const heading = main.querySelector("[tabindex='-1']");
     if (heading) heading.focus({ preventScroll: true });
   }
-  const on = (selector, act) => main.querySelectorAll(selector).forEach(b => b.addEventListener("click", () => act(b)));
+  // The second click of a double click is ignored, so it cannot skip a step.
+  const on = (selector, act) => main.querySelectorAll(selector).forEach(b => b.addEventListener("click", e => { if (e.detail < 2) act(b); }));
   const where = () => `${run.at + 1} of ${run.list.length}`;
 
   // How long each part of a trip takes, drawn to scale.
@@ -52,8 +53,8 @@
     show(`<h1 tabindex="-1">Your wrong answer is right. Somewhere else.</h1>
       <p>Miss a question here and you see the question your answer <em>is</em> right for. Then you find what changed between the two.</p>
       <div class="actions"><button class="primary" id="five">Try five questions</button></div>
-      <div class="topics"><h3>For example, someone answers 10</h3><div class="shown">${pairHtml(p, counterpart(p, p.trap), { asked: "The question they were asked", title: "The question they answered", text: "is right here" })}</div></div>
-      <div class="topics"><h3>Or pick a topic</h3><div class="actions" style="margin-top:0">
+      <div class="topics"><h2 class="small">For example, someone answers 10</h2><div class="shown">${pairHtml(p, counterpart(p, p.trap), { asked: "The question they were asked", title: "The question they answered", text: "is right here" })}</div></div>
+      <div class="topics"><h2 class="small">Or pick a topic</h2><div class="actions" style="margin-top:0">
         ${Object.entries(TOPICS).map(([k, name]) => `<button class="secondary" data-topic="${k}">${name}</button>`).join("")}</div></div>`);
     on("#five", () => start(FIVE));
     on("[data-topic]", b => start(PAIRS.filter(x => x.topic === b.dataset.topic).map(x => x.id)));
@@ -67,7 +68,7 @@
   function ask() {
     const p = byId(run.list[run.at]);
     let picked = null;
-    show(`<div class="ask"><div class="question" tabindex="-1">${rich(plain(p.q))}</div>
+    show(`<div class="ask"><h2 class="question" tabindex="-1">${rich(plain(p.q))}</h2>
       <div class="options" role="group" aria-label="Answers">${options(p).map(o => `<button class="option" aria-pressed="false" data-o="${o}">${rich(o)}</button>`).join("")}</div>
       <p class="hint"><button class="link" id="hint">I don't understand the question</button></p>
       <div class="sure" hidden><h3>How sure are you?</h3><div class="actions">
@@ -75,7 +76,8 @@
     on(".option", b => {
       picked = b.dataset.o;
       main.querySelectorAll(".option").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-      main.querySelector(".sure").hidden = false;
+      const sure = main.querySelector(".sure");
+      if (sure.hidden) { sure.hidden = false; sure.scrollIntoView({ block: "nearest" }); }
     });
     let hinted = false;
     on("#hint", b => { hinted = true; b.parentElement.innerHTML = `<strong>Think of it this way.</strong> ${rich(p.hint)}`; });
@@ -112,7 +114,8 @@
       <div class="actions"><button class="primary" id="step">What changed?</button></div>`, where());
     if (picked && from) fly(from);
     const step = main.querySelector("#step");
-    step.addEventListener("click", () => {
+    step.addEventListener("click", e => {
+      if (e.detail > 1) return;
       if (main.querySelector("#told").hidden) {
         main.querySelector("#both").classList.add("shown");
         main.querySelector("#told").hidden = false;
@@ -135,13 +138,13 @@
 
   function again(p) {
     const n = p.next;
-    show(`<div class="ask"><h3 class="soft">Same idea, new numbers</h3><div class="question" tabindex="-1">${rich(n.q)}</div>
+    show(`<div class="ask"><p class="soft small">Same idea, new numbers</p><h2 class="question" tabindex="-1">${rich(n.q)}</h2>
       <div class="options" role="group" aria-label="Answers">${options(n).map(o => `<button class="option" data-o="${o}">${rich(o)}</button>`).join("")}</div></div>`, where());
     on(".option", b => {
       const ok = b.dataset.o === n.correct, same = b.dataset.o === n.trap;
       run.log[run.log.length - 1].second = ok;
       show(`<div class="ask"><h2 tabindex="-1">${ok ? `${rich(n.correct)} is right. You caught the difference.` : `The answer is ${rich(n.correct)}.`}</h2>
-        ${same ? `<p>${rich(b.dataset.o)} is the same slip as before. ${rich(p.difference)}</p>` : ""}${bars(p.bars && p.bars.next)}<p>${rich(n.work)}</p>
+        ${same ? `<p>${run.log[run.log.length - 1].picked === p.trap ? "This is the same slip as before. " : ""}${rich(n.slip)}</p>` : ""}${bars(p.bars && p.bars.next)}<p>${rich(n.work)}</p>
         <div class="actions"><button class="primary" id="go">${last() ? "See how you did" : "Next question"}</button></div></div>`, where());
       on("#go", forward);
     });

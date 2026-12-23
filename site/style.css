@@ -1,0 +1,76 @@
+:root {
+  --paper: #f7f4ee; --card: #fffdf9; --ink: #1f2328; --soft: #5b5f66; --line: #d9d2c5;
+  --clay: #a9501f; --clay-wash: #f6e3d6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 18px/1.5 "Atkinson Hyperlegible", Verdana, "Segoe UI", system-ui, sans-serif;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; }
+[tabindex="-1"]:focus { outline: none; }
+
+.top { max-width: 960px; margin: 0 auto; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 6px 0; font-weight: 700; }
+.progress { color: var(--soft); font-variant-numeric: tabular-nums; }
+main, .wrap { max-width: 960px; margin: 0 auto; padding: 20px 20px 72px; }
+
+h1 { font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.1; letter-spacing: -.02em; margin: 12px 0 16px; max-width: 24ch; text-wrap: balance; }
+h2 { font-size: clamp(1.4rem, 3.6vw, 1.9rem); line-height: 1.25; margin: 8px 0 20px; text-wrap: balance; }
+h3 { font-size: 1rem; margin: 0 0 8px; }
+p { margin: 0 0 16px; max-width: 62ch; }
+.soft { color: var(--soft); }
+
+.primary, .secondary { border-radius: 10px; padding: 13px 22px; font-weight: 700; border: 2px solid var(--ink); min-height: 50px; }
+.primary { background: var(--ink); color: var(--card); }
+.primary:hover { background: #3a3f46; }
+.secondary { background: transparent; }
+.secondary:hover { background: var(--card); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 0; }
+.topics { margin-top: 40px; }
+
+/* one question */
+.ask { max-width: 640px; }
+.question { font-size: clamp(1.35rem, 3.6vw, 1.75rem); line-height: 1.35; margin: 12px 0 28px; }
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.option { background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 14px 18px; min-height: 64px; font-size: 1.2rem; text-align: left; }
+.option:hover { border-color: var(--ink); }
+.option[aria-pressed="true"] { border-color: var(--clay); background: var(--clay-wash); }
+.sure { margin-top: 28px; }
+.sure .actions { margin-top: 0; }
+
+/* the two questions */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; margin: 8px 0 24px; }
+.card { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 20px 22px; display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+.card h3 { color: var(--soft); font-weight: 400; }
+.card .text { font-size: 1.2rem; line-height: 1.45; margin-bottom: 20px; }
+.card.yours { border-color: var(--clay); }
+.answer { border-top: 2px solid var(--line); padding-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-height: 66px; }
+.token { display: inline-block; font-size: 1.35rem; font-weight: 700; padding: 6px 16px; border-radius: 10px; border: 2px solid var(--ink); }
+.yours .token { background: var(--clay); border-color: var(--clay); color: #fff; }
+.why { margin: 14px 0 0; color: var(--soft); font-size: 1rem; }
+mark { background: none; color: inherit; border-radius: 4px; transition: background .25s; }
+.shown mark { background: var(--clay-wash); box-shadow: 0 0 0 3px var(--clay-wash); }
+mark:has(.frac) { display: inline-block; }
+.difference { font-size: 1.25rem; line-height: 1.45; max-width: 50ch; }
+
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.1; font-size: .82em; margin: 0 .12em; }
+.frac > span:first-child { border-bottom: 2px solid currentColor; padding: 0 .2em .08em; }
+.frac > span:last-child { padding: .08em .2em 0; }
+
+/* summary */
+.results { list-style: none; margin: 24px 0 0; padding: 0; border-top: 2px solid var(--line); }
+.results li { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 14px 0; border-bottom: 2px solid var(--line); }
+.results strong { font-size: 1.1rem; }
+.results .certain { grid-column: 1 / -1; color: var(--clay); font-size: 1rem; }
+
+@media (max-width: 680px) {
+  .pair { grid-template-columns: 1fr; gap: 0; }
+  .card + .card { margin-top: 14px; }
+  .card { padding: 16px 18px; }
+  .card .text { margin-bottom: 14px; }
+  .results li { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) { .actions > button { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { mark { transition: none; } }

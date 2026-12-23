@@ -51,6 +51,20 @@
     "Every wrong option now has a question it is right for.",
     "A button gives a hint when the question itself is not clear."
    ]
+  },
+  {
+   "date": "2026-12-23",
+   "grade": "6",
+   "same_student": true,
+   "version": "the published page",
+   "results": "not recorded",
+   "said": {
+    "zeros": "The zeros looked different from the ones I know, and that mixed me up a little."
+   },
+   "said_note": "Translated from Arabic, as passed on by the adult who was with the student.",
+   "changed": [
+    "The font's slashed zero is now a plain one."
+   ]
   }
  ]
 }

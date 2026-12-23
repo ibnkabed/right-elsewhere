@@ -42,11 +42,11 @@ There are 18 questions in percents, fractions and decimals, and ratios. All 53 w
 | Does every path work? | 288 paths, no faults, in light and dark, at computer and phone widths. | [walk.js](tests/walk.js) |
 | Does a student follow it? | One sixth grader missed all five questions, then got four of the five new ones. | [trials.json](experiment/trials.json) |
 
-The student also changed the page. Some wrong options had no question of their own, so now they all do. The second round of average speed was explained differently from the first and felt like a new idea, so now both follow the same steps. And when a question wasn't clear, the student just picked something, which is why there is a hint button.
+The student also changed the page. Some wrong options had no question of their own, so now they all do. The second round of average speed was explained differently from the first and felt like a new idea, so now both follow the same steps. And when a question wasn't clear, the student just picked something, which is why there is a hint button. On a second visit the font's slashed zeros were confusing, so the zeros are plain now.
 
 ## Limits
 
-- One student tried an earlier version, with no comparison group. That shows where the page fails, not that it teaches.
+- One student has tried it, with no comparison group. That shows where the page fails, not that it teaches.
 - Of the 40 published mistakes, 11 have no pair. Most of those are guesses, or steps that no natural question asks for. In two, the student's answer was right and the dataset was wrong.
 - Code checks the numbers. Whether a pair follows the student's own thinking is our judgement, and no teacher has reviewed it yet.
 - The page asks how sure you are because of [research on confident mistakes](https://pubmed.ncbi.nlm.nih.gov/29781391/). That research did not test this method.
@@ -83,5 +83,5 @@ Built for [ConstructEd 2026](https://constructed-2026.devpost.com/) with Claude 
 ## Credits
 
 - Published mistakes: [MaE dataset](https://github.com/nancyotero-projects/math-misconceptions) by Nancy Otero, Stefania Druga and Andrew Lan, MIT ([licence](experiment/mae40-LICENSE.txt)).
-- Font: [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) by the Braille Institute, SIL Open Font License ([licence](site/fonts/OFL.txt)).
+- Font: [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) by the Braille Institute, SIL Open Font License ([licence](site/fonts/OFL.txt)). The copies here are changed: the zero has no slash.
 - Everything else: [MIT](LICENSE).

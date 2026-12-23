@@ -1,5 +1,5 @@
 {
- "limits": "One student, no comparison group, answers picked from four options. It shows where the page fails, not that it teaches.",
+ "limits": "Two people, no comparison group, answers picked from four options. It shows where the page fails, not that it teaches.",
  "trials": [
   {
    "date": "2026-12-23",
@@ -65,6 +65,17 @@
    "changed": [
     "The font's slashed zero is now a plain one."
    ]
+  },
+  {
+   "date": "2026-12-23",
+   "grade": "not recorded, younger than the first student",
+   "version": "the published page",
+   "results": "not recorded",
+   "said": {
+    "overall": "Everything is clear."
+   },
+   "said_note": "Translated from Arabic, as passed on by the adult who was in touch with them.",
+   "changed": []
   }
  ]
 }

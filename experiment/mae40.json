@@ -1,0 +1,407 @@
+{
+ "source": "MaE dataset, MIT licence, commit 0b453fd7506f5c77feaa5199688e6ab2b1d7dd34",
+ "eligible": 87,
+ "picked": 40,
+ "errors": [
+  {
+   "mae": 6,
+   "example": 1,
+   "misconception": "when students inaccurately simplify fractions by guessing instead of dividing",
+   "question": "Find an equivalent fraction for 3/8. If possible, simplify.",
+   "wrong": "3/8=1/4",
+   "correct": "3/8 can't be written in lower terms\nEquivalent fraction: 3/8=6/16",
+   "source": "Ashlock, 2006",
+   "n": 1
+  },
+  {
+   "mae": 6,
+   "example": 2,
+   "misconception": "when students inaccurately simplify fractions by guessing instead of dividing",
+   "question": "Reduce 4/9",
+   "wrong": "4/9=2/3",
+   "correct": "4/9 can't be reduced",
+   "source": "Ashlock, 2006",
+   "n": 2
+  },
+  {
+   "mae": 7,
+   "example": 1,
+   "misconception": "when students simplify just one of the terms in a fraction, either the numerator or the denominator",
+   "question": "Simplify the fraction 4/8",
+   "wrong": "4/8=2/8",
+   "correct": "4/8=1/4",
+   "source": "Ashlock, 2006",
+   "n": 3
+  },
+  {
+   "mae": 7,
+   "example": 2,
+   "misconception": "when students simplify just one of the terms in a fraction, either the numerator or the denominator",
+   "question": "Simplify the fraction 6/8",
+   "wrong": "6/8=3/8",
+   "correct": "6/8=3/4",
+   "source": "Ashlock, 2006",
+   "n": 4
+  },
+  {
+   "mae": 8,
+   "example": 3,
+   "misconception": "when students incorrectly add or subtract fractions by summing both numerators and denominators separately",
+   "question": "Find the sum of 5/12 and 3/8",
+   "wrong": "5/12+3/8=(5+3)/(12+8)=8/20",
+   "correct": "19/24",
+   "source": "Brown, G., & Quinn, R. J. (2006)\np. 3",
+   "n": 5
+  },
+  {
+   "mae": 9,
+   "example": 1,
+   "misconception": "when students find common denominators but wrongly keep the original numerators unchanged",
+   "question": "Add 1/2+1/4=?",
+   "wrong": "1/2 = 1/4\n+      +\n1/4 = 1/4\n ----     ----\n          2/4",
+   "correct": "3/4",
+   "source": "Ashlock, 2006",
+   "n": 6
+  },
+  {
+   "mae": 9,
+   "example": 2,
+   "misconception": "when students find common denominators but wrongly keep the original numerators unchanged",
+   "question": "Add 2/5+1/2=?",
+   "wrong": "2/5 = 2/10\n+         +\n1/2 = 1/10\n----     ----\n          3/10",
+   "correct": "9/10",
+   "source": "Ashlock, 2006",
+   "n": 7
+  },
+  {
+   "mae": 9,
+   "example": 3,
+   "misconception": "when students find common denominators but wrongly keep the original numerators unchanged",
+   "question": "Add 3/5+1/3=?",
+   "wrong": "3/5 = 3/15\n+        +\n1/3 = 1/15\n ----     ----\n           4/15",
+   "correct": "14/15",
+   "source": "Ashlock, 2006",
+   "n": 8
+  },
+  {
+   "mae": 9,
+   "example": 4,
+   "misconception": "when students find common denominators but wrongly keep the original numerators unchanged",
+   "question": "Add 3/4+1/2=?",
+   "wrong": "3/4=3/4\n1/2=1/4\n3/4+1/4=4/4",
+   "correct": "5/4",
+   "source": "Ashlock, 2006",
+   "n": 9
+  },
+  {
+   "mae": 10,
+   "example": 1,
+   "misconception": "when students subtract mixed numbers incorrectly, avoiding regrouping and just subtracting the smaller from the larger number",
+   "question": "Solve x+1/3=7",
+   "wrong": "x+1/3=7\nx=7-1/3=6/3=2",
+   "correct": "x=6 2/3",
+   "source": "Brown, G., & Quinn, R. J.  2006\np. 6",
+   "n": 10
+  },
+  {
+   "mae": 11,
+   "example": 2,
+   "misconception": "when students wrongly subtract mixed numbers by separately subtracting wholes, numerators, and denominators to form a new fraction",
+   "question": "4 5/8-1 3/4=",
+   "wrong": "4 5/8-1 3/4=(4-1)+(5-3)/(8-4)=3 2/4",
+   "correct": "23/8",
+   "source": "Ashlock (2006)",
+   "n": 11
+  },
+  {
+   "mae": 11,
+   "example": 3,
+   "misconception": "when students wrongly subtract mixed numbers by separately subtracting wholes, numerators, and denominators to form a new fraction",
+   "question": "5 3/8-2 2/3=",
+   "wrong": "5 3/8-2 2/3=(5-3)+(3-2)/(8-3)=3 1/5",
+   "correct": "65/24",
+   "source": "Ashlock (2006)",
+   "n": 12
+  },
+  {
+   "mae": 12,
+   "example": 1,
+   "misconception": "When students multiply the numerator of the first fraction by the denominator of the second fraction, they write down only the unit digit of this product and mistakenly save the tens digit for later use, then they multiply the denominator of the first fraction by the numerator of the second one and add the saved tend digit, obtaining an integer number instead of a fraction.",
+   "question": "4/5*3/4=",
+   "wrong": "4/5*3/4=166",
+   "correct": "3/5",
+   "source": "Ashlock (2006)",
+   "n": 13
+  },
+  {
+   "mae": 12,
+   "example": 2,
+   "misconception": "When students multiply the numerator of the first fraction by the denominator of the second fraction, they write down only the unit digit of this product and mistakenly save the tens digit for later use, then they multiply the denominator of the first fraction by the numerator of the second one and add the saved tend digit, obtaining an integer number instead of a fraction.",
+   "question": "2/3*4/6=",
+   "wrong": "2/3*4/6=132",
+   "correct": "4/9",
+   "source": "Ashlock (2006)",
+   "n": 14
+  },
+  {
+   "mae": 13,
+   "example": 1,
+   "misconception": "when students incorrectly scale both numerator and denominator by the same whole number, effectively multiplying the fraction by 1 instead of the intended whole number",
+   "question": "2/3*3=",
+   "wrong": "2/3*3=(2*3)/(3*3)=6/9",
+   "correct": "6/3=2",
+   "source": "Ashlock (2006)\np. 173",
+   "n": 15
+  },
+  {
+   "mae": 13,
+   "example": 3,
+   "misconception": "when students incorrectly scale both numerator and denominator by the same whole number, effectively multiplying the fraction by 1 instead of the intended whole number",
+   "question": "4/5*2=",
+   "wrong": "4/5*2=(4*2)/(5*2)=8/10",
+   "correct": "8/5",
+   "source": "Ashlock (2006)\np. 173",
+   "n": 16
+  },
+  {
+   "mae": 14,
+   "example": 1,
+   "misconception": "when students wrongly divide fractions by splitting numerators and denominators into separate divisions, ignoring remainders",
+   "question": "4/6÷2/2=?",
+   "wrong": "4/6÷2/2=2/3",
+   "correct": "8/12",
+   "source": "Ashlock (2006)\np. 174",
+   "n": 17
+  },
+  {
+   "mae": 14,
+   "example": 3,
+   "misconception": "when students wrongly divide fractions by splitting numerators and denominators into separate divisions, ignoring remainders",
+   "question": "6/10÷2/4=?",
+   "wrong": "6/10÷2/4=3/2",
+   "correct": "6/5",
+   "source": "Ashlock (2006)\np. 174",
+   "n": 18
+  },
+  {
+   "mae": 14,
+   "example": 4,
+   "misconception": "when students wrongly divide fractions by splitting numerators and denominators into separate divisions, ignoring remainders",
+   "question": "7/5÷3/2=?",
+   "wrong": "7/5÷3/2=2/2",
+   "correct": "14/15",
+   "source": "Ashlock (2006)\np. 174",
+   "n": 19
+  },
+  {
+   "mae": 15,
+   "example": 1,
+   "misconception": "when students incorrectly invert the dividend instead of the divisor when dividing fractions, misunderstanding the 'invert and multiply' rule.",
+   "question": "2/3÷3/8=?",
+   "wrong": "2/3÷3/8=3/2*3/8=9/16",
+   "correct": "16/9",
+   "source": "Ashlock (2006)\np. 175",
+   "n": 20
+  },
+  {
+   "mae": 16,
+   "example": 1,
+   "misconception": "when students mistakenly position the decimal point left of the sum, assuming units and tenths combine separately",
+   "question": "0.8+0.4=",
+   "wrong": ".8\n+ .4\n-------\n     .12",
+   "correct": "0.8+0.4=1.2",
+   "source": "Ashlock (2006)",
+   "n": 21
+  },
+  {
+   "mae": 17,
+   "example": 3,
+   "misconception": "when students incorrectly drop extra decimal digits directly into their answer when subtracting uneven decimals",
+   "question": "$4-$.35",
+   "wrong": "$ 4 \n-  $  .35\n-----------\n$ 4.35",
+   "correct": "$3.65",
+   "source": "Ashlock (2006)",
+   "n": 22
+  },
+  {
+   "mae": 17,
+   "example": 4,
+   "misconception": "when students incorrectly drop extra decimal digits directly into their answer when subtracting uneven decimals",
+   "question": "87-0.31=?",
+   "wrong": "87  \n-   .31\n---------\n87.31",
+   "correct": "86.69",
+   "source": "Ashlock (2006)",
+   "n": 23
+  },
+  {
+   "mae": 18,
+   "example": 4,
+   "misconception": "when students are unsure of the correct sign when adding positive and negative numbers",
+   "question": "4+-3=",
+   "wrong": "4+-3=7",
+   "correct": "1",
+   "source": "Ashlock, 2006",
+   "n": 24
+  },
+  {
+   "mae": 19,
+   "example": 2,
+   "misconception": "when students confuse signs of operations and signs of numbers, inappropriately applying the rule \"two negatives make a positive\".",
+   "question": "-8+-3=",
+   "wrong": "-8+-3=5",
+   "correct": "-11",
+   "source": "Ashlock (2006)",
+   "n": 25
+  },
+  {
+   "mae": 20,
+   "example": 1,
+   "misconception": "when students wrongly position the decimal in multiplication by counting from the left, not the right",
+   "question": "6.7*3=?",
+   "wrong": "6.7\nx 3\n-------\n2.01",
+   "correct": "20.1",
+   "source": "Ashlock (2006)\np. 182",
+   "n": 26
+  },
+  {
+   "mae": 20,
+   "example": 2,
+   "misconception": "when students wrongly position the decimal in multiplication by counting from the left, not the right",
+   "question": "21.8*.4=?",
+   "wrong": "21.8\nx .4\n-------\n87.2",
+   "correct": "8.72",
+   "source": "Ashlock (2006)\np. 176",
+   "n": 27
+  },
+  {
+   "mae": 20,
+   "example": 4,
+   "misconception": "when students wrongly position the decimal in multiplication by counting from the left, not the right",
+   "question": "4.5*0.1=?",
+   "wrong": "4.5\nx 0.1\n---------\n45.",
+   "correct": "0.45",
+   "source": "Ashlock (2006)",
+   "n": 28
+  },
+  {
+   "mae": 21,
+   "example": 3,
+   "misconception": "when students fail to regroup in subtraction, mistakenly subtracting the larger number from the smaller",
+   "question": "Solve: \n  241-96=",
+   "wrong": "241\n-96\n-------\n255",
+   "correct": "145",
+   "source": "Ashlock, 2006",
+   "n": 29
+  },
+  {
+   "mae": 21,
+   "example": 4,
+   "misconception": "when students fail to regroup in subtraction, mistakenly subtracting the larger number from the smaller",
+   "question": "A television station charges $1,089 for a sixty-second commercial and $325 for a fifteen-second commercial. \nThe television station also sells 10 minutes of commercial time for a total of $10,000. \nHow much will an advertiser save if they purchase the 10-minute block of commercials instead of 7 sixty-second commercials and 12 fifteen-second commercials?",
+   "wrong": "(1,089*7)+(12*325) = 7,623+3,900=11,523\n10,000\n-11,523\n-----------\n-1,523",
+   "correct": "The advertiser will save $1,523.00",
+   "source": "Bush. 2011\np. 249-251",
+   "n": 30
+  },
+  {
+   "mae": 23,
+   "example": 1,
+   "misconception": "when students confuse fixed scaling (absolute) with ratio comparisons (relative) in proportional relationships.",
+   "question": "At ARCO, gas sells for $1.13 per gallon. This is 5 cents less per gallon than gas at Chevron. How much does 5 gallons of gas cost at Chevron?",
+   "wrong": "($1.13/gallon)*(5 gallons)=$5.65\n$5.65-$0.05=$5.60",
+   "correct": "$1.13+$0.05=$1.18\n5 gallons*$1.18/gallon=$5.90\n5 gallons cost $5.9 at Chevron",
+   "source": "Kilpatrick, J., Swafford, J. O., & Findell, B. (2001)\np. 125",
+   "n": 31
+  },
+  {
+   "mae": 23,
+   "example": 2,
+   "misconception": "when students confuse fixed scaling (absolute) with ratio comparisons (relative) in proportional relationships.",
+   "question": "Adrian has conquered only 6 giants in his new video game, Giant Trouble, but this is only two-fifths of the giants that he must conquer. How many giants are there in the new video game?",
+   "wrong": "6÷1/5=30 giants\nThere are six giants conquered, and since the number of giants is being divided into fifths, then there must be thirty giants",
+   "correct": "6÷2/5=30/2=15\n15 giants",
+   "source": "Brown, G., & Quinn, R. J. (2006) \np. 5",
+   "n": 32
+  },
+  {
+   "mae": 24,
+   "example": 4,
+   "misconception": "when students struggle to understand that ratios can compare same or different units",
+   "question": "In baking a cake, for every 8 eggs, one needs 18 cups of flour. If Mary has 4 cups of flour, how many eggs does she need?",
+   "wrong": "1.5 eggs\n[The learner answered without computing, not relating the number of cakes to the number of eggs]",
+   "correct": "1.78 eggs with 4 cups",
+   "source": "Sigh, 2000\np. 18",
+   "n": 33
+  },
+  {
+   "mae": 25,
+   "example": 1,
+   "misconception": "when students struggle to apply correct operations on ratios expressed as fractions",
+   "question": "If 5 quarters can buy 100 candies, how many quarters can buy 80 candies? Express the quantities as ratios and solve.",
+   "wrong": "1q --> 20 c\n2q --> 40 c\n3q --> 60 c\n4q --> 80 c\nThere's no ratio in this problem",
+   "correct": "Ratio: (5 quarters/100 candies)=(? quarters/80 candies)\n4 quarters",
+   "source": "Ojose. B. 2015\np. 4",
+   "n": 34
+  },
+  {
+   "mae": 25,
+   "example": 3,
+   "misconception": "when students struggle to apply correct operations on ratios expressed as fractions",
+   "question": "If 5/8=x/24 then find x",
+   "wrong": "x = 5*8÷24\n40÷24=40/24=20/12=10/6",
+   "correct": "x=15",
+   "source": "Brown, G., & Quinn, R. J. (2006) \np. 6",
+   "n": 35
+  },
+  {
+   "mae": 25,
+   "example": 4,
+   "misconception": "when students struggle to apply correct operations on ratios expressed as fractions",
+   "question": "Reduce: (3+4)/2",
+   "wrong": "4÷2+3=5",
+   "correct": "7/2",
+   "source": "Brown, G., & Quinn, R. J. (2006) \np. 7",
+   "n": 36
+  },
+  {
+   "mae": 26,
+   "example": 2,
+   "misconception": "when students misunderstand how to identify and use equivalent forms of ratios, including fractions and decimals",
+   "question": "Represent (1/3)*a as a ratio",
+   "wrong": "1/3a",
+   "correct": "a/3",
+   "source": "Brown, G., & Quinn, R. J. (2006) \np. 6",
+   "n": 37
+  },
+  {
+   "mae": 27,
+   "example": 3,
+   "misconception": "when students lack unitization skills, unable to treat ratios as composite units to solve problems systematically.",
+   "question": "Adrian has conquered only 6 giants in his new video game, Giant Trouble, but this is only two-fifths of the giants that he must conquer. How many giants are there in the new video game?",
+   "wrong": "6 2/5 = 32/5, then there are 32 giants\n32 giants",
+   "correct": "(6 giants)/(2/5 total)=(? giants)/(1 total)\n6÷(2/5)=30/2=15\n15 giants in total",
+   "source": "Brown, G., & Quinn, R. J. (2006)\np. 5",
+   "n": 38
+  },
+  {
+   "mae": 27,
+   "example": 4,
+   "misconception": "when students lack unitization skills, unable to treat ratios as composite units to solve problems systematically.",
+   "question": "Last Saturday, Rachel shelled walnuts. She was paid $5.00 for the day, plus an additional $0.10 for each cup of walnuts she shelled. If Rachel earned a total of $17.00, how many QUARTS of walnuts did Rachel shell? Show all work.",
+   "wrong": "17-5=12\n12÷5=2.4\n2.4 quarts",
+   "correct": "$17-$5=$12\nShe earned $12 for the walnuts she shelled\n($0.10)/(1 cup)=($12)/(? cup)\n12÷0.10=120 cups\n(4 quarts)/(1 cup)=((? quarts)/(120 cups)\n4*120=480\n480 quarts",
+   "source": "Bush, 2011\np. 240-241",
+   "n": 39
+  },
+  {
+   "mae": 28,
+   "example": 3,
+   "misconception": "when students fail to see ratios as relationships between two quantities",
+   "question": "Samer has 35 red glass balls in a bag and 25 green glass balls.\nWhat is the ratio of the green balls to all glass balls in the bag in the simplest form?",
+   "wrong": "25 and 60",
+   "correct": "5/12",
+   "source": "Khasawneh 2022\np. 6",
+   "n": 40
+  }
+ ]
+}

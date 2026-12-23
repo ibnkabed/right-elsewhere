@@ -55,7 +55,8 @@
       <div class="actions"><button class="primary" id="five">Try five questions</button></div>
       <div class="topics"><h2 class="small">For example, someone answers 10</h2><div class="shown">${pairHtml(p, counterpart(p, p.trap), { asked: "The question they were asked", title: "The question they answered", text: "is right here" })}</div></div>
       <div class="topics"><h2 class="small">Or pick a topic</h2><div class="actions" style="margin-top:0">
-        ${Object.entries(TOPICS).map(([k, name]) => `<button class="secondary" data-topic="${k}">${name}</button>`).join("")}</div></div>`);
+        ${Object.entries(TOPICS).map(([k, name]) => `<button class="secondary" data-topic="${k}">${name}</button>`).join("")}</div></div>
+      <p class="foot">No account. Your answers never leave this page.</p>`);
     on("#five", () => start(FIVE));
     on("[data-topic]", b => start(PAIRS.filter(x => x.topic === b.dataset.topic).map(x => x.id)));
   }
@@ -172,6 +173,26 @@
     on("#redo", () => start(missed));
     on("#more", home);
   }
+
+  // ---- light and dark
+  const root = document.documentElement, themeButton = document.getElementById("theme");
+  function theme(name) {
+    root.dataset.theme = name;
+    const other = name === "dark" ? "Light mode" : "Dark mode";
+    document.getElementById("themeName").textContent = other;
+    themeButton.setAttribute("aria-label", other);
+    themeButton.title = other;
+  }
+  theme(root.dataset.theme);
+  themeButton.addEventListener("click", () => {
+    theme(root.dataset.theme === "dark" ? "light" : "dark");
+    try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+  });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => {
+    let saved = null;
+    try { saved = localStorage.getItem("theme"); } catch {}
+    if (!saved) theme(e.matches ? "dark" : "light");
+  });
 
   document.getElementById("home").addEventListener("click", home);
   home();

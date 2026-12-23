@@ -7,11 +7,24 @@
 <meta name="description" content="Shows a student the question their wrong answer is right for.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<script>
+// Light or dark: the reader's own choice if there is one, otherwise the device's. Set before anything is drawn.
+(() => {
+  let saved = null;
+  try { saved = localStorage.getItem("theme"); } catch {}
+  document.documentElement.dataset.theme = saved === "dark" || saved === "light" ? saved
+    : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+})();
+</script>
 </head>
 <body>
 <header class="top">
   <button class="brand" id="home" type="button"><img src="icon.svg" alt="" width="28" height="28">Right Elsewhere</button>
   <span id="progress" class="progress"></span>
+  <button class="theme" id="theme" type="button"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>
+    <g class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g>
+  </svg><span id="themeName"></span></button>
 </header>
 <main id="main"></main>
 <noscript><p class="wrap">Right Elsewhere needs JavaScript to run. It sends nothing from your browser.</p></noscript>

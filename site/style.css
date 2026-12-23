@@ -1,31 +1,46 @@
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/AtkinsonHyperlegible-Regular.ttf"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/AtkinsonHyperlegible-Bold.ttf"); font-weight: 700; font-display: swap; }
+
 :root {
+  color-scheme: light;
   --paper: #f7f4ee; --card: #fffdf9; --ink: #1f2328; --soft: #5b5f66; --line: #d9d2c5; --edge: #8a8274;
-  --clay: #a9501f; --clay-wash: #f6e3d6;
+  --clay: #a9501f; --clay-wash: #f6e3d6; --on-clay: #ffffff; --press: #3a3f46;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #17191c; --card: #212428; --ink: #ece7dd; --soft: #b0b2b5; --line: #3d4147; --edge: #82868d;
+  --clay: #e39360; --clay-wash: #51301d; --on-clay: #17191c; --press: #cfc9bd;
 }
 * { box-sizing: border-box; }
 body {
   margin: 0; background: var(--paper); color: var(--ink);
-  font: 18px/1.5 "Atkinson Hyperlegible", Verdana, "Segoe UI", system-ui, sans-serif;
+  font: 19px/1.5 "Atkinson Hyperlegible", Verdana, "Segoe UI", system-ui, sans-serif;
 }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; }
 [tabindex="-1"]:focus { outline: none; }
 
 .top { max-width: 960px; margin: 0 auto; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.brand { display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 6px 0; font-weight: 700; }
-.progress { color: var(--soft); font-variant-numeric: tabular-nums; }
+.brand { display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 6px 0; font-weight: 700; white-space: nowrap; }
+.progress { white-space: nowrap; color: var(--soft); font-variant-numeric: tabular-nums; margin-left: auto; }
+.theme { display: flex; align-items: center; gap: 8px; background: none; border: 0; border-radius: 10px; padding: 10px; min-height: 44px; color: var(--soft); }
+.theme:hover { color: var(--ink); }
+.theme svg { flex: none; }
+[data-theme="dark"] .moon, [data-theme="light"] .sun { display: none; }
+.foot { margin: 48px 0 0; color: var(--soft); font-size: 1rem; }
 main, .wrap { max-width: 960px; margin: 0 auto; padding: 20px 20px 72px; }
 
 h1 { font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.1; letter-spacing: -.02em; margin: 12px 0 16px; max-width: 24ch; text-wrap: balance; }
 h2 { font-size: clamp(1.4rem, 3.6vw, 1.9rem); line-height: 1.25; margin: 8px 0 20px; text-wrap: balance; }
 h3 { font-size: 1rem; margin: 0 0 8px; }
 p { margin: 0 0 16px; max-width: 62ch; }
+em { font-style: normal; font-weight: 700; }
 .soft { color: var(--soft); }
 .small { font-size: 1rem; margin: 0 0 8px; }
 
 .primary, .secondary { border-radius: 10px; padding: 13px 22px; font-weight: 700; border: 2px solid var(--ink); min-height: 50px; }
 .primary { background: var(--ink); color: var(--card); }
-.primary:hover { background: #3a3f46; }
+.primary:hover { background: var(--press); }
 .secondary { background: transparent; }
 .secondary:hover { background: var(--card); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 0; }
@@ -49,8 +64,8 @@ p { margin: 0 0 16px; max-width: 62ch; }
 .card.yours { border-color: var(--clay); }
 .answer { border-top: 2px solid var(--line); padding-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-height: 66px; }
 .token { display: inline-block; font-size: 1.35rem; font-weight: 700; padding: 6px 16px; border-radius: 10px; border: 2px solid var(--ink); }
-.yours .token { background: var(--clay); border-color: var(--clay); color: #fff; }
-.why { margin: 14px 0 0; color: var(--soft); font-size: 1rem; }
+.yours .token { background: var(--clay); border-color: var(--clay); color: var(--on-clay); }
+.why { margin: 14px 0 0; color: var(--soft); font-size: 1.1rem; }
 .why p { margin: 0; }
 .hint { margin: 20px 0 0; }
 .link { background: none; border: 0; padding: 6px 0; text-decoration: underline; text-underline-offset: 4px; color: var(--soft); }
@@ -79,6 +94,12 @@ mark:has(.frac) { display: inline-block; }
   .card { padding: 16px 18px; }
   .card .text { margin-bottom: 14px; }
   .results li { grid-template-columns: 1fr; }
+  #themeName { display: none; }
 }
-@media (max-width: 420px) { .actions > button { width: 100%; } }
+@media (max-width: 420px) {
+  .actions > button { width: 100%; }
+  .top { gap: 6px; }
+  .brand, .progress { font-size: 1rem; }
+  .theme { margin-right: -10px; }
+}
 @media (prefers-reduced-motion: reduce) { mark { transition: none; } }

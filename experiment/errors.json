@@ -1,0 +1,26 @@
+{
+ "rule": "Fixed before any counterpart was written. A counterpart passes when (a) code shows its answer equals the student's wrong answer, (b) it is a natural question a student could meet, (c) the difference between the two questions is the misconception itself. The idea passes with 16 of 20.",
+ "limits": "The list was chosen by the author, not sampled from student data. (b) and (c) are the author's judgement until students try the pairs.",
+ "errors": [
+  {"id": 1, "question": "What is 1/2 + 1/3?", "correct": "5/6", "wrong": "2/5", "misconception": "Adds numerators and denominators"},
+  {"id": 2, "question": "A $100 price goes up 20%, then down 20%. What is the price now?", "correct": "96", "wrong": "100", "misconception": "Equal percents cancel out"},
+  {"id": 3, "question": "A $100 jacket is 20% off, then another 10% off the sale price. What do you pay?", "correct": "72", "wrong": "70", "misconception": "Adds successive percents"},
+  {"id": 4, "question": "After 20% off, a bag costs $80. What did it cost before?", "correct": "100", "wrong": "96", "misconception": "Takes the percent of the new price to undo a discount"},
+  {"id": 5, "question": "A price rises from $40 to $50. What is the percent increase?", "correct": "25", "wrong": "20", "misconception": "Divides by the new value"},
+  {"id": 6, "question": "Which number is larger, 0.35 or 0.8?", "correct": "0.8", "wrong": "0.35", "misconception": "Reads decimal digits as a whole number"},
+  {"id": 7, "question": "Which is larger, 1/6 or 1/4?", "correct": "1/4", "wrong": "1/6", "misconception": "A bigger denominator means a bigger fraction"},
+  {"id": 8, "question": "A pink paint uses 2 cups of red for every 3 cups of white. How much white goes with 6 cups of red?", "correct": "9", "wrong": "7", "misconception": "Keeps the difference instead of the ratio"},
+  {"id": 9, "question": "The ratio of boys to girls is 2 to 3. What fraction of the class is boys?", "correct": "2/5", "wrong": "2/3", "misconception": "Part to part read as part to whole"},
+  {"id": 10, "question": "You drive to a town at 60 mph and back the same way at 40 mph. What is your average speed?", "correct": "48", "wrong": "50", "misconception": "Averages speeds without weighing time"},
+  {"id": 11, "question": "What is 6 divided by 1/2?", "correct": "12", "wrong": "3", "misconception": "Dividing by a half read as halving"},
+  {"id": 12, "question": "What is 3 times 2/5?", "correct": "6/5", "wrong": "6/15", "misconception": "Multiplies top and bottom"},
+  {"id": 13, "question": "What is 0.3 times 0.2?", "correct": "0.06", "wrong": "0.6", "misconception": "Loses a decimal place in the product"},
+  {"id": 14, "question": "3 workers finish a job in 6 hours. How long do 6 workers take at the same pace?", "correct": "3", "wrong": "12", "misconception": "Treats inverse proportion as direct"},
+  {"id": 15, "question": "A rectangle has an area of 5 square cm. You double its length and its width. What is the new area?", "correct": "20", "wrong": "10", "misconception": "Area scales like length"},
+  {"id": 16, "question": "A pass rate goes from 25% to 30%. By what percent did it grow?", "correct": "20", "wrong": "5", "misconception": "Percentage points read as percent change"},
+  {"id": 17, "question": "10 students average 80 and 30 students average 60. What is the average of all of them?", "correct": "65", "wrong": "70", "misconception": "Averages averages without weights"},
+  {"id": 18, "question": "What is 0.5% of 200?", "correct": "1", "wrong": "100", "misconception": "Ignores the percent sign on a decimal"},
+  {"id": 19, "question": "What is 5/8 - 1/4?", "correct": "3/8", "wrong": "4/4", "misconception": "Subtracts numerators and denominators"},
+  {"id": 20, "question": "2/3 equals how many sixths?", "correct": "4", "wrong": "5", "misconception": "Adds the same amount to top and bottom"}
+ ]
+}

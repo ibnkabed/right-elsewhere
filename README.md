@@ -42,7 +42,7 @@ There are 18 questions in percents, fractions and decimals, and ratios. All 53 w
 | Does it work on mistakes we didn't pick? | 29 of 40, drawn at random from a published dataset before we read them. | [sample.py](experiment/sample.py), [coverage.py](experiment/coverage.py) |
 | Are the numbers on the page right? | 125 answers recomputed by separate formulas, no faults. | [check.py](tests/check.py) |
 | Does every path work? | 288 paths, no faults, in light and dark, at computer and phone widths. | [walk.js](tests/walk.js) |
-| Does a student follow it? | One sixth grader missed all five questions, then got four of the five new ones. A second, younger tester said everything was clear; their answers weren't recorded. | [trials.json](experiment/trials.json) |
+| Does a student follow it? | One sixth grader missed all five questions, then got four of the five new ones. A second, younger tester used it alone on their phone and said everything was clear; their answers weren't recorded. | [trials.json](experiment/trials.json) |
 
 The first student also changed the page. Some wrong options had no question of their own, so now they all do. The second round of average speed was explained differently from the first and felt like a new idea, so now both follow the same steps. And when a question wasn't clear, the student just picked something, which is why there is a hint button. On a second visit the font's slashed zeros were confusing, so the zeros are plain now.
 

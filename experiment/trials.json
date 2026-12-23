@@ -1,0 +1,13 @@
+{
+ "limits": "One student, no comparison group, answers picked from four options. It shows where the page fails, not that it teaches.",
+ "trials": [
+  {"date": "2026-12-23", "grade": "not recorded", "set": "Try five questions", "right_first_time": 0, "missed_then_got_the_new_one": 4, "missed_twice": 1,
+   "answers": [
+    {"id": 10, "skill": "Average speed", "result": "missed twice", "certain": true},
+    {"id": 2, "skill": "Percent up, then down", "result": "missed, then got the new one", "certain": true},
+    {"id": 5, "skill": "Percent of which number", "result": "missed, then got the new one", "certain": false},
+    {"id": 1, "skill": "Adding fractions", "result": "missed, then got the new one", "certain": false},
+    {"id": 9, "skill": "Part of the whole", "result": "missed, then got the new one", "certain": false}
+   ]}
+ ]
+}

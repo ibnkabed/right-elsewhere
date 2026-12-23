@@ -50,6 +50,13 @@ p { margin: 0 0 16px; max-width: 62ch; }
 .token { display: inline-block; font-size: 1.35rem; font-weight: 700; padding: 6px 16px; border-radius: 10px; border: 2px solid var(--ink); }
 .yours .token { background: var(--clay); border-color: var(--clay); color: #fff; }
 .why { margin: 14px 0 0; color: var(--soft); font-size: 1rem; }
+.why p { margin: 0; }
+.hint { margin: 20px 0 0; }
+.link { background: none; border: 0; padding: 6px 0; text-decoration: underline; text-underline-offset: 4px; color: var(--soft); }
+.link:hover { color: var(--ink); }
+.bars { display: flex; gap: 4px; margin: 0 0 12px; max-width: 460px; color: var(--ink); font-size: .95rem; line-height: 1.3; text-align: center; }
+.bars span { background: var(--paper); border: 2px solid var(--line); border-radius: 8px; padding: 8px 4px; }
+.bars span:last-child { background: var(--clay-wash); border-color: var(--clay); }
 mark { background: none; color: inherit; border-radius: 4px; transition: background .25s; }
 .shown mark { background: var(--clay-wash); box-shadow: 0 0 0 3px var(--clay-wash); }
 mark:has(.frac) { display: inline-block; }

@@ -16,8 +16,9 @@
       try {
         press("#home", "home"); press(`[data-topic=${topic}]`, topic);
         for (const p of list) {
-          const firsts = [p.correct, p.trap, ...p.others], nexts = [p.next.correct, p.next.trap, ...p.next.others];
+          const firsts = [p.correct, p.trap, ...p.more.map(m => m.a)], nexts = [p.next.correct, p.next.trap, ...p.next.others];
           const a = firsts[turn % firsts.length], at = `${p.id} ${a}`;
+          if (turn === second) press("#hint", at);
           pick(a, at); press(`[data-sure="${turn % 3}"]`, at); paths++;
           if (a === p.correct) { if (second % 2) { press("#trap", at); press("#step", at); press("#step", at); } else press("#go", at); }
           else { press("#step", at); if (q("#told").hidden) faults.push(at + ": no explanation"); press("#step", at); pick(nexts[second % nexts.length], at); press("#go", at); }

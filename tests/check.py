@@ -32,10 +32,19 @@ FORMULAS = {
     19: (F(5, 8) - F(1, 4), F(5 - 1, 8 - 4), F(5 - 1, 8 - 4), F(7, 10) - F(1, 5), F(7 - 1, 10 - 5)),
     8: (F(6, 2) * 3, 6 + (3 - 2), 3 + (6 - 2), F(6, 2) * 5, 6 + (5 - 2)),
     9: (F(2, 2 + 3), F(2, 3), F(2, 3), F(3, 3 + 4), F(3, 4)),
-    10: (F(240) / (F(120, 60) + F(120, 40)), F(60 + 40, 2), F(60 * 1 + 40 * 1, 2), F(60) / (F(30, 10) + F(30, 15)), F(10 + 15, 2)),
+    10: (F(240) / (F(120, 60) + F(120, 40)), F(60 + 40, 2), F(60 * 1 + 40 * 1, 2), F(120) / (F(60, 30) + F(60, 20)), F(30 + 20, 2)),
     14: (F(3 * 6, 6), 6 * F(6, 3), 6 * F(6, 3), F(4 * 10, 8), 10 * F(8, 4)),
     15: (5 * 2 * 2, 5 * 2, 5 + 5, 2 * 3 * 3, 2 * 3),
     17: (F(10 * 80 + 30 * 60, 40), F(80 + 60, 2), F(20 * 80 + 20 * 60, 40), F(5 * 90 + 15 * 70, 20), F(90 + 70, 2)),
+}
+# id: the right answer of the counterpart to each other wrong option, in the order of "more".
+MORE = {
+    2: (100 * (1 + pct(20)), 100 * (1 - pct(20))), 3: (100 * (1 - pct(20)), 100 * (1 - pct(10))), 4: (80 * (1 - pct(20)), 80 - 20),
+    5: (F(110 - 100, 100) * 100, F(50, 40) * 100), 16: (30, F(30, 25) * 100), 18: (pct(5) * 200, pct("0.05") * 200),
+    1: (F(1, 2) - F(1, 3), F(1, 3) + F(1, 3)), 7: ("They are equal" if F(2, 8) == F(1, 4) else "",), 11: (F(6, 1), F(1, 2) / 6),
+    12: (F(2, 5) / 3, 3 + F(2, 5)), 13: (F("0.3") + F("0.2"), 3 * 2), 19: (F(5, 8) - F(1, 8), F(5, 8) - F(1, 2)),
+    8: (F(6, 3) * 2, 6 * 3), 9: (F(3, 2 + 3), F(1, 1 + 1)), 10: (60 - 40, 60 + 40), 14: (F(2 * 3 * 6, 6), 3 * 6),
+    15: (5 * 3, F(5 * 2, 2)), 17: (60, F(30 * 80 + 10 * 60, 40)),
 }
 # The slip in 4/4 and 4/8 is a form as well as a value, so options are compared as written and by value.
 
@@ -47,7 +56,7 @@ def value(text):
 
 def main():
     pairs = json.loads((SITE / "pairs.js").read_text(encoding="utf-8").split("window.PAIRS =", 1)[1].strip().rstrip(";"))
-    faults = []
+    faults, answers = [], len(pairs) * 5
     if sorted(p["id"] for p in pairs) != sorted(FORMULAS):
         faults.append("the pairs and the formulas do not cover the same ids")
     for p in pairs:
@@ -58,13 +67,23 @@ def main():
             if value(shown) != worked:
                 faults.append(f'{p["id"]} {name}: shown {shown}, worked out {worked}')
         for name, part in (("question", p), ("follow-up", n)):
-            options = [value(x) for x in (part["correct"], part["trap"], *part["others"])]
+            options = [value(x) for x in (part["correct"], part["trap"], *(part.get("others") or [m["a"] for m in part["more"]]))]
             if len(set(options)) != len(options):
                 faults.append(f'{p["id"]} {name}: two options have the same value')
+        if len(p["more"]) != len(MORE[p["id"]]):
+            faults.append(f'{p["id"]}: a wrong option has no formula')
+        for m, worked in zip(p["more"], MORE[p["id"]]):
+            answers += 1
+            if value(m["a"]) != worked:
+                faults.append(f'{p["id"]} other option: shown {m["a"]}, worked out {worked}')
+            if p["q"].replace("[", "").replace("]", "").count(m["here"]) < 1 or "[" not in m["elsewhere"]:
+                faults.append(f'{p["id"]} {m["a"]}: the difference is not marked')
+        if re.search(rf'(?<![\d./]){re.escape(p["correct"].split()[0])}(?![\d./])', p["hint"]):
+            faults.append(f'{p["id"]}: the hint gives the answer away')
         for name in ("q", "elsewhere"):
             if not re.search(r"\[[^\]]+\]", p[name]):
                 faults.append(f'{p["id"]} {name}: nothing marked as different')
-    print("\n".join(faults) or f"{len(pairs)} pairs, {len(pairs) * 5} answers checked, no faults")
+    print("\n".join(faults) or f"{len(pairs)} questions, {len(pairs) + answers - len(pairs) * 5} wrong options with a question of their own, {answers} answers checked, no faults")
     return 1 if faults else 0
 
 
